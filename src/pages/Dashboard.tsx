@@ -23,7 +23,7 @@ type ConnectionStatus = "checking" | "connected" | "disconnected";
 const Dashboard = () => {
   const [latestPrediction, setLatestPrediction] = useState<PredictionData | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>("checking");
-  const [apiUrl, setApiUrl] = useState<string>("http://localhost:8000");
+  const [apiUrl, setApiUrl] = useState<string>("https://math-predictor-service.onrender.com");
 
   useEffect(() => {
     const stored = localStorage.getItem("latestPrediction");
@@ -34,7 +34,8 @@ const Dashboard = () => {
     // Check backend connection
     const checkConnection = async () => {
       setConnectionStatus("checking");
-      const url = import.meta.env.VITE_API_URL || "http://localhost:8000";
+      // const url = import.meta.env.VITE_API_URL || "http://localhost:8000";
+      const url = import.meta.env.VITE_API_URL || "https://math-predictor-service.onrender.com";
       setApiUrl(url);
 
       try {
