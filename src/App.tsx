@@ -10,6 +10,7 @@ import Backtest from "./pages/Backtest";
 import Upload from "./pages/Upload";
 import Experiments from "./pages/Experiments";
 import NotFound from "./pages/NotFound";
+import Help from "./pages/Help";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/backtest" element={<Backtest />} />
             <Route path="/upload" element={<Upload />} />
             <Route path="/experiments" element={<Experiments />} />
+            <Route path="/help" element={<Help />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>

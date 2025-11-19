@@ -70,44 +70,9 @@ const Dashboard = () => {
       <div>
         <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
         <p className="text-muted-foreground mt-1">
-          Sports betting prediction using hybrid statistical and fuzzy logic models
+          Sports betting prediction using hybrid, statistical and fuzzy logic models
         </p>
       </div>
-
-      {/* Connection Status Alert */}
-      <Card className={connectionStatus === "connected" ? "border-green-500" : connectionStatus === "disconnected" ? "border-red-500" : "border-yellow-500"}>
-        <CardContent className="pt-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              {connectionStatus === "connected" && (
-                <CheckCircle2 className="h-5 w-5 text-green-500" />
-              )}
-              {connectionStatus === "disconnected" && (
-                <AlertCircle className="h-5 w-5 text-red-500" />
-              )}
-              {connectionStatus === "checking" && (
-                <Loader2 className="h-5 w-5 text-yellow-500 animate-spin" />
-              )}
-              <div>
-                <p className="text-sm font-medium">
-                  {connectionStatus === "connected" && "Backend Connected"}
-                  {connectionStatus === "disconnected" && "Backend Disconnected"}
-                  {connectionStatus === "checking" && "Checking Connection..."}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  API: {apiUrl}
-                </p>
-              </div>
-            </div>
-            {connectionStatus === "disconnected" && (
-              <div className="text-right text-xs text-red-500 font-medium">
-                <p>Make sure the backend is running:</p>
-                <p className="font-mono text-xs mt-1">uvicorn app.main:app --reload --host 0.0.0.0 --port 8000</p>
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
 
       {latestPrediction && (
         <>
@@ -123,14 +88,14 @@ const Dashboard = () => {
                   {latestPrediction.recommended_outcome}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Stake: ${latestPrediction.recommended_stake.toFixed(2)}
+                  Stake: #{latestPrediction.recommended_stake.toFixed(2)}
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">
+                <CardTitle className="text-sm text-green-500 font-medium ">
                   Hybrid Probability
                 </CardTitle>
               </CardHeader>
@@ -236,6 +201,42 @@ const Dashboard = () => {
         </Button>
 
       )}
+
+      {/* Connection Status Alert */}
+      <Card className={connectionStatus === "connected" ? "border-green-500" : connectionStatus === "disconnected" ? "border-red-500" : "border-yellow-500"}>
+        <CardContent className="pt-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              {connectionStatus === "connected" && (
+                <CheckCircle2 className="h-5 w-5 text-green-500" />
+              )}
+              {connectionStatus === "disconnected" && (
+                <AlertCircle className="h-5 w-5 text-red-500" />
+              )}
+              {connectionStatus === "checking" && (
+                <Loader2 className="h-5 w-5 text-yellow-500 animate-spin" />
+              )}
+              <div>
+                <p className="text-sm font-medium">
+                  {connectionStatus === "connected" && "Backend Connected"}
+                  {connectionStatus === "disconnected" && "Backend Disconnected"}
+                  {connectionStatus === "checking" && "Checking Connection..."}
+                </p>
+                {/* <p className="text-xs text-muted-foreground">
+                  API: {apiUrl}
+                </p> */}
+              </div>
+            </div>
+            {connectionStatus === "disconnected" && (
+              <div className="text-right text-xs text-red-500 font-medium">
+                <p>Make sure the backend is running</p>
+                {/* <p className="font-mono text-xs mt-1">uvicorn app.main:app --reload --host 0.0.0.0 --port 8000</p> */}
+              </div>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+
     </div>
   );
 };

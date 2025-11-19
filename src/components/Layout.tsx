@@ -9,7 +9,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           <div className=" items-center justify-between ">
             <div className="flex items-center space-x-2 bg-blue-50 shadow-sm  p-4">
               <BarChart3 className="h-6 w-6 text-primary" />
-              <span className="text-2xl font-semibold text-foreground">Sports Betting Predictor</span>
+              <span className="text-2xl font-bold text-primary">Hybrid Sports Betting Predictor</span>
             </div>
             <div className="flex space-x-1 px-4">
               <NavLink
@@ -25,6 +25,13 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 activeClassName="text-primary border-b-2 border-primary"
               >
                 Predict
+              </NavLink>
+              <NavLink
+                to="/help"
+                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                activeClassName="text-primary border-b-2 border-primary"
+              >
+                How to use
               </NavLink>
               {/* <NavLink
                 to="/upload"
